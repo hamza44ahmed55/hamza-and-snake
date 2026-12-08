@@ -21,3 +21,7 @@ Or open `hamza snake/hamza.html` in any browser.
 - `hamza snake/js/script.js` - the game
 - `index.html` - a small page that opens the game. This is what GitHub Pages serves at the root.
 - `.github/workflows/pages.yml` - the workflow that publishes the site
+
+## Notes
+
+The language button switches the whole interface between Arabic and English.
