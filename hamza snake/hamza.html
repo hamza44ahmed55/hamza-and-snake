@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="hamza">
+<html lang="ar" dir="rtl">
 <head>
-	<title>Snake from hamza</title>
+	<title>الثعبان — Snake</title>
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1"/>
 	<link rel="stylesheet" type="text/css" href="css/style.css">
@@ -9,9 +9,65 @@
 </head>
 <body>
 
-	<h2><strong>SCORE: </strong> <span id="score">0</span> </h2>
-	<h1 id="gameover">GAME OVER <br> you are have Score: <span id="scoreFinal"></span></h1>
+	<button id="lang-toggle" type="button" aria-label="Change language">English</button>
+	<h2><strong id="score-label">النقاط: </strong> <span id="score">0</span></h2>
+	<h1 id="gameover"><span id="gameover-title">انتهت اللعبة</span><br> <span id="gameover-score-label">نتيجتك: </span><span id="scoreFinal"></span></h1>
 
+	<script>
+	(function () {
+		var strings = {
+			ar: {
+				title: "الثعبان — Snake",
+				score: "النقاط: ",
+				gameover: "انتهت اللعبة",
+				yourScore: "نتيجتك: ",
+				portrait: "أدر الجهاز لتلعب",
+				touchToPlay: "المس الشاشة لتبدأ",
+				pressEnter: "استخدم الأسهم لتلعب",
+				toggle: "English",
+				lang: "ar",
+				dir: "rtl"
+			},
+			en: {
+				title: "Snake",
+				score: "SCORE: ",
+				gameover: "GAME OVER",
+				yourScore: "Your score: ",
+				portrait: "Rotate your device to play",
+				touchToPlay: "Tap the screen to play",
+				pressEnter: "Press the arrow keys to play",
+				toggle: "العربية",
+				lang: "en",
+				dir: "ltr"
+			}
+		};
+
+		window.SNAKE_I18N = { strings: strings, lang: "ar" };
+
+		function apply(lang) {
+			var s = strings[lang];
+			if (!s) return;
+			window.SNAKE_I18N.lang = lang;
+			document.documentElement.lang = s.lang;
+			document.documentElement.dir = s.dir;
+			document.title = s.title;
+			document.getElementById("score-label").textContent = s.score;
+			document.getElementById("gameover-title").textContent = s.gameover;
+			document.getElementById("gameover-score-label").textContent = s.yourScore;
+			document.getElementById("lang-toggle").textContent = s.toggle;
+			if (window.snakeRefreshLabels) window.snakeRefreshLabels();
+		}
+
+		window.snakeSetLang = apply;
+
+		document.addEventListener("DOMContentLoaded", function () {
+			apply("ar");
+			document.getElementById("lang-toggle").addEventListener("click", function () {
+				apply(window.SNAKE_I18N.lang === "ar" ? "en" : "ar");
+			});
+		});
+	})();
+	</script>
 	<script src="js/script.js"></script>
 </body>
 </html>

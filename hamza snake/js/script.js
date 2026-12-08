@@ -29,9 +29,10 @@ function PlayLabel() {
 	this.font = tileSize * this.factor + "pt Arial";
 	this.text;
 	this.messages = [];
-	this.messages["portrait"] = "Rotacione seu dispositivo para poder jogar";
-	this.messages["touchToPlay"] = "Toque na tela para jogar";
-	this.messages["pressEnter"] = "Pressione as setas para jogar";
+	var i18n = (window.SNAKE_I18N && window.SNAKE_I18N.strings[window.SNAKE_I18N.lang]) || {};
+	this.messages["portrait"] = i18n.portrait || "Rotate your device to play";
+	this.messages["touchToPlay"] = i18n.touchToPlay || "Tap the screen to play";
+	this.messages["pressEnter"] = i18n.pressEnter || "Press the arrow keys to play";
 
 if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)) {
 	if (!isLandscape())
@@ -54,6 +55,30 @@ ctx.fillStyle = this.color;
 		ctx.fillText(this.text, WIDTH / 2 - (ctx.measureText(this.text).width / 2), HEIGHT / 2);
 	}
 }
+
+function refreshLabels() {
+	var i18n = (window.SNAKE_I18N && window.SNAKE_I18N.strings[window.SNAKE_I18N.lang]) || {};
+	var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent);
+	if (playLabel) {
+		playLabel.messages["portrait"] = i18n.portrait || "Rotate your device to play";
+		playLabel.messages["touchToPlay"] = i18n.touchToPlay || "Tap the screen to play";
+		playLabel.messages["pressEnter"] = i18n.pressEnter || "Press the arrow keys to play";
+		if (!playing) {
+			if (isMobile)
+				playLabel.setText(isLandscape() ? "touchToPlay" : "portrait");
+			else
+				playLabel.setText("pressEnter");
+		}
+	}
+	var scoreLabel = document.getElementById("score-label");
+	if (scoreLabel && i18n.score)
+		scoreLabel.textContent = i18n.score;
+	var overLabel = document.getElementById("gameover-score-label");
+	if (overLabel && i18n.yourScore)
+		overLabel.textContent = i18n.yourScore;
+}
+
+window.snakeRefreshLabels = refreshLabels;
 
 function changeOrientation(e) {
 	resizeWindow();
