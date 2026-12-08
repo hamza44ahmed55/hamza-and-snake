@@ -53,8 +53,8 @@ this.draw = function() {
 ctx.fillStyle = this.color;
 		ctx.font = this.font;
 		ctx.direction = "ltr";
-		ctx.textAlign = "left";
-		ctx.fillText(this.text, WIDTH / 2 - (ctx.measureText(this.text).width / 2), HEIGHT / 2);
+		ctx.textAlign = "center";
+		ctx.fillText(this.text, WIDTH / 2, HEIGHT / 2);
 	}
 }
 
