@@ -25,3 +25,4 @@ Or open `hamza snake/hamza.html` in any browser.
 ## Notes
 
 The language button switches the whole interface between Arabic and English.
+
